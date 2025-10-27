@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivek Tiwari | Design Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ====== Base Styles ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fb;
+      color: #222;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ====== Navbar ====== */
+    header {
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      cursor: pointer;
+    }
+
+    nav h1 {
+      color: #0073e6;
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      position: relative;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #0073e6;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #0073e6;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ====== Hero Section ====== */
+    .hero {
+      text-align: center;
+      padding: 10rem 2rem 6rem;
+      background: linear-gradient(120deg, #e9f1ff, #ffffff);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 0.8rem;
+      color: #1c1c1c;
+    }
+
+    .hero p {
+      color: #555;
+      font-size: 1.15rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== Section ====== */
+    .section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 5rem 2rem;
+    }
+
+    h3.section-title {
+      font-size: 2rem;
+      color: #0073e6;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* ====== About Section ====== */
+    .about p {
+      font-size: 1.1rem;
+      color: #444;
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .skill {
+      background: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .skill:hover {
+      background: #0073e6;
+      color: #fff;
+      transform: translateY(-4px);
+    }
+
+    /* ====== Projects Section ====== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .project-card .content {
+      padding: 1.2rem 1rem 1.5rem;
+    }
+
+    .project-card h4 {
+      color: #0073e6;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+    }
+
+    .project-card p {
+      color: #555;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* ====== Buttons ====== */
+    .ppt-btn {
+      display: inline-block;
+      background: #0073e6;
+      color: #fff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-top: 0.3rem;
+    }
+
+    .ppt-btn:hover {
+      background: #005bb5;
+      transform: translateY(-3px);
+    }
+
+    /* ====== Contact Section ====== */
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      font-size: 1.05rem;
+      color: #444;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact a {
+      display: inline-block;
+      background: #0073e6;
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .contact a:hover {
+      background: #005bb5;
+      transform: scale(1.05);
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      text-align: center;
+      background: #0073e6;
+      color: #fff;
+      padding: 1.2rem;
+      margin-top: 4rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ====== Header ====== -->
+  <header>
+    <nav>
+      <h1>Vivek Tiwari</h1>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <h2>Design & Presentation Portfolio</h2>
+    <p>B.Tech Student | Visual Designer | Creative Storyteller</p>
+  </section>
+
+  <!-- ====== About ====== -->
+  <section id="about" class="section about">
+    <h3 class="section-title">About Me</h3>
+    <p>
+      I’m Vivek Tiwari, a B.Tech student with a strong passion for visual design, storytelling, and effective communication. 
+      I specialize in crafting impactful PowerPoint presentations, structured report layouts, and clean, modern digital designs. 
+      My approach combines creativity with structure — transforming concepts into professional visuals that engage, inform, and inspire.
+    </p>
+
+    <div class="skills">
+      <div class="skill">PowerPoint</div>
+      <div class="skill">MS Word</div>
+      <div class="skill">Excel Charts</div>
+      <div class="skill">Canva</div>
+      <div class="skill">Photoshop</div>
+      <div class="skill">HTML & CSS</div>
+    </div>
+  </section>
+
+  <!-- ====== Projects ====== -->
+  <section id="projects" class="section">
+    <h3 class="section-title">Featured Projects</h3>
+    <div class="projects">
+
+      <div class="project-card">
+        <img src="images/project1.png" alt="Project 1">
+        <div class="content">
+          <h4>Design Trends 2025</h4>
+          <p>A PowerPoint presentation showcasing emerging visual design trends and creative aesthetics.</p>
+          <a href="https://drive.google.com/file/d/1SOliJv0vubQovoDNsrGJ1qy2ZYau3KDR/view?usp=drive_link" target="_blank" class="ppt-btn">🎨 View Presentation</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/project2.png" alt="Project 2">
+        <div class="content">
+          <h4>Visual Report Summary</h4>
+          <p>A well-structured MS Word report featuring design insights, formatting consistency, and data visualization.</p>
+          <a href="https://docs.google.com/document/d/11irjJBwlGdkw0r2MMk0_zIXu0oFsSggr/edit?usp=drive_link" target="_blank" class="ppt-btn">📄 View Report</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/project4.png" alt="Project 3">
+        <div class="content">
+          <h4>Infographic Layouts</h4>
+          <p>Infographic and poster designs summarizing creative motion and 3D trends using Canva and PowerPoint tools.</p>
+          <a href="https://youtube.com/shorts/sPkX84K_WEQ?feature=share" target="_blank" class="ppt-btn">🖼️ View Work</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/project3.png" alt="Web Project">
+        <div class="content">
+          <h4>Wedding Invitation Website</h4>
+          <p>A styled web design project created as an interactive invitation website using HTML, CSS, and Canva visuals.</p>
+          <a href="https://vivektiwari7716.github.io/Wedding-Invitation/" target="_blank" class="ppt-btn">🌐 View Project</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== Contact ====== -->
+  <section id="contact" class="section contact">
+    <h3 class="section-title">Get in Touch</h3>
+    <p>Interested in collaborating or viewing more of my design work?</p>
+    <a href="mailto:vivektiwari7716@gmail.com">📧 Email Me</a>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <p>© 2024 Vivek Tiwari | Design Portfolio</p>
+  </footer>
+
+  <!-- Smooth Scroll JS -->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href")).scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
